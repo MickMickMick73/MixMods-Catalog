@@ -40,3 +40,11 @@
 .mm-panel--cargo { background-image: url("mixmods/panels/cargo.png"); }
 .mm-panel--bunker { background-image: url("mixmods/panels/bunker.png"); }
 
+/* Zombie — toxic green ooze */
+.mm-frame--zom-ooze { border-image-source: url("zombie/frames/ooze.png"); }
+.mm-frame--zom-rot { border-image-source: url("zombie/frames/rot.png"); }
+.mm-frame--zom-toxic { border-image-source: url("zombie/frames/toxic.png"); }
+.mm-panel--horde { background-image: url("zombie/panels/horde.png"); }
+.mm-panel--swamp { background-image: url("zombie/panels/swamp.png"); }
+.mm-panel--lab { background-image: url("zombie/panels/lab.png"); }
+

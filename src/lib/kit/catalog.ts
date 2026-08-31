@@ -171,4 +171,18 @@ export const ROGUE_WEB_PANELS = [
   { id: "night", name: "Night" },
 ] as const;
 
+export const ZOMBIE_BUTTONS = [
+  { id: "ooze", name: "Ooze" },
+  { id: "rot", name: "Rot" },
+  { id: "toxic", name: "Toxic" },
+] as const;
+
+export const ZOMBIE_FRAMES = ["ooze", "rot", "toxic"] as const;
+
+export const ZOMBIE_PANELS = [
+  { id: "horde", name: "Horde" },
+  { id: "swamp", name: "Swamp" },
+  { id: "lab", name: "Lab" },
+] as const;
+
 

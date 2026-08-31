@@ -37,6 +37,9 @@ Download zips sit next to the unpacked folders.
 **MixMods buttons:** sheet, copper, leather, bone, brass, charcoal, olive, tread, iron, zinc, oil  
 **MixMods frames:** rivet, double, brackets, bleed, hazard, stencil, bevel, hairline, olive, tread, iron, zinc, oil  
 **MixMods panels (filled):** outpost, scrap, heli, cargo, bunker  
+**Zombie buttons:** ooze, rot, toxic  
+**Zombie frames:** ooze, rot, toxic  
+**Zombie panels (filled):** horde, swamp, lab  
 **Rogue Depot buttons:** depot, hide, amber, rustbleed, night, brasslock  
 **Rogue Depot frames:** depot, leather, amber, rust
 

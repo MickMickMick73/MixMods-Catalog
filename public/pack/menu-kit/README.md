@@ -32,6 +32,14 @@ Frames: `depot` `leather` `amber` `rust`
 
 Warehouse steel, survival leather, amber-gold active, rust bleed.
 
+## Zombie (`zombie/`)
+
+Toxic green ooze — MixMods silhouette, green glow.
+
+Buttons: `ooze` `rot` `toxic`  
+Frames: `ooze` `rot` `toxic`  
+Panels (filled): `horde` `swamp` `lab`
+
 ## Classic (first pack)
 
 `classic/buttons/{oxide,rivet,crate,stencil,hazard,ghost}/`

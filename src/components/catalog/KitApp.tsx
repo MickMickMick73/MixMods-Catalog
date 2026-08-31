@@ -11,7 +11,7 @@ import { SpriteButton } from "@/components/kit/SpriteButton";
 import { CopyChip } from "@/components/kit/CopyChip";
 import { HudPlayground } from "@/components/catalog/HudPlayground";
 import { MixHud } from "@/components/catalog/MixHud";
-import { BORDERS, BUTTON_STYLES, EFFECTS, ICONS, MIX_ICONS, MIX_MENU_BUTTONS, MIX_MENU_FRAMES, MIX_PANELS, ROGUE_MENU_BUTTONS, ROGUE_MENU_FRAMES, ROGUE_WEB_BUTTONS, ROGUE_WEB_FRAMES, ROGUE_WEB_PANELS, TOKENS } from "@/lib/kit/catalog";
+import { BORDERS, BUTTON_STYLES, EFFECTS, ICONS, MIX_ICONS, MIX_MENU_BUTTONS, MIX_MENU_FRAMES, MIX_PANELS, ROGUE_MENU_BUTTONS, ROGUE_MENU_FRAMES, ROGUE_WEB_BUTTONS, ROGUE_WEB_FRAMES, ROGUE_WEB_PANELS, TOKENS, ZOMBIE_BUTTONS, ZOMBIE_FRAMES, ZOMBIE_PANELS } from "@/lib/kit/catalog";
 import { getMuted, setMuted } from "@/lib/kit/sound";
 import { cn } from "@/lib/utils";
 
@@ -244,6 +244,32 @@ export function KitApp() {
                 >
                   {s.name}
                 </SpriteButton>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 font-display text-xs tracking-[0.2em] uppercase" style={{ color: "#7CFF4D" }}>Zombie / ooze</p>
+          <div className="mt-3 grid gap-4 sm:grid-cols-3">
+            {ZOMBIE_BUTTONS.map((s) => (
+              <div key={s.id} className="rui-panel rui-panel--hud p-4">
+                <h3 className="mb-3 font-display text-sm tracking-widest uppercase">{s.name}</h3>
+                <SpriteButton styleId={s.id} pack="/pack/menu-kit/zombie/buttons" large className="w-full">
+                  {s.name}
+                </SpriteButton>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {ZOMBIE_FRAMES.map((id) => (
+              <div key={id} className={`mm-frame mm-frame--zom-${id} min-h-28 bg-surface/60 p-4`}>
+                <p className="font-display text-xs tracking-widest uppercase">{id}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-4 lg:grid-cols-3">
+            {ZOMBIE_PANELS.map((p) => (
+              <div key={p.id} className={`mm-panel mm-panel--${p.id}`}>
+                <p className="mb-3 font-display text-xs tracking-widest uppercase drop-shadow" style={{ color: "#7CFF4D" }}>{p.name}</p>
+                <SpriteButton styleId="ooze" pack="/pack/menu-kit/zombie/buttons">{p.name}</SpriteButton>
               </div>
             ))}
           </div>

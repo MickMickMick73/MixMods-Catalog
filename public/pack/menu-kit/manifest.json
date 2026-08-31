@@ -180,5 +180,37 @@
       "panel": "classic/frames/panel.png",
       "hud": "classic/frames/hud.png"
     }
+  },
+  "zombie": {
+    "buttons": {
+      "ooze": {
+        "normal": "zombie/buttons/ooze/normal.png",
+        "hover": "zombie/buttons/ooze/hover.png",
+        "pressed": "zombie/buttons/ooze/pressed.png",
+        "disabled": "zombie/buttons/ooze/disabled.png"
+      },
+      "rot": {
+        "normal": "zombie/buttons/rot/normal.png",
+        "hover": "zombie/buttons/rot/hover.png",
+        "pressed": "zombie/buttons/rot/pressed.png",
+        "disabled": "zombie/buttons/rot/disabled.png"
+      },
+      "toxic": {
+        "normal": "zombie/buttons/toxic/normal.png",
+        "hover": "zombie/buttons/toxic/hover.png",
+        "pressed": "zombie/buttons/toxic/pressed.png",
+        "disabled": "zombie/buttons/toxic/disabled.png"
+      }
+    },
+    "frames": {
+      "ooze": "zombie/frames/ooze.png",
+      "rot": "zombie/frames/rot.png",
+      "toxic": "zombie/frames/toxic.png"
+    },
+    "panels": {
+      "horde": "zombie/panels/horde.png",
+      "swamp": "zombie/panels/swamp.png",
+      "lab": "zombie/panels/lab.png"
+    }
   }
 }
