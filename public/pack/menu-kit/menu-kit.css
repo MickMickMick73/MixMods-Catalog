@@ -1,0 +1,42 @@
+/* MixMods + Rogue Depot menu plates and 9-slice frames */
+
+.mm-frame {
+  position: relative;
+  border: 48px solid transparent;
+  border-image-slice: 96 fill;
+  border-image-repeat: stretch;
+  background-color: transparent;
+}
+.mm-frame--mix-rivet { border-image-source: url("mixmods/frames/rivet.png"); }
+.mm-frame--mix-double { border-image-source: url("mixmods/frames/double.png"); }
+.mm-frame--mix-brackets { border-image-source: url("mixmods/frames/brackets.png"); }
+.mm-frame--mix-bleed { border-image-source: url("mixmods/frames/bleed.png"); }
+.mm-frame--mix-hazard { border-image-source: url("mixmods/frames/hazard.png"); }
+.mm-frame--mix-stencil { border-image-source: url("mixmods/frames/stencil.png"); }
+.mm-frame--mix-bevel { border-image-source: url("mixmods/frames/bevel.png"); }
+.mm-frame--mix-hairline { border-image-source: url("mixmods/frames/hairline.png"); border-width: 28px; border-image-slice: 64 fill; }
+.mm-frame--mix-olive { border-image-source: url("mixmods/frames/olive.png"); }
+.mm-frame--mix-tread { border-image-source: url("mixmods/frames/tread.png"); }
+.mm-frame--mix-iron { border-image-source: url("mixmods/frames/iron.png"); }
+.mm-frame--mix-zinc { border-image-source: url("mixmods/frames/zinc.png"); }
+.mm-frame--mix-oil { border-image-source: url("mixmods/frames/oil.png"); }
+.mm-frame--rogue-depot { border-image-source: url("rogue/frames/depot.png"); }
+.mm-frame--rogue-leather { border-image-source: url("rogue/frames/leather.png"); }
+.mm-frame--rogue-amber { border-image-source: url("rogue/frames/amber.png"); }
+.mm-frame--rogue-rust { border-image-source: url("rogue/frames/rust.png"); }
+
+/* Filled scene panels — buttons sit on these */
+.mm-panel {
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  padding: 11% 10% 13%;
+  min-height: 220px;
+}
+.mm-panel--outpost { background-image: url("mixmods/panels/outpost.png"); }
+.mm-panel--scrap { background-image: url("mixmods/panels/scrap.png"); }
+.mm-panel--heli { background-image: url("mixmods/panels/heli.png"); }
+.mm-panel--cargo { background-image: url("mixmods/panels/cargo.png"); }
+.mm-panel--bunker { background-image: url("mixmods/panels/bunker.png"); }
+

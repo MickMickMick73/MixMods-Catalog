@@ -1,0 +1,66 @@
+/* Companion to rust-ui.css — relative urls from this folder. */
+
+.rui-panel--fill {
+  background-image:
+    linear-gradient(180deg, rgba(12, 11, 10, 0.42), rgba(12, 11, 10, 0.58)),
+    url("textures/panel.png");
+  background-size: auto, 220px;
+}
+.rui-rule {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 0;
+  border: 0;
+  background: url("sprites/divider.png") center / 100% 100% no-repeat;
+}
+.rui-close {
+  --rui-n: url("sprites/close/normal.png");
+  --rui-h: url("sprites/close/hover.png");
+  --rui-p: url("sprites/close/pressed.png");
+  --rui-d: url("sprites/close/disabled.png");
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 0 2px;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+.rui-pill {
+  min-height: 42px;
+  height: 42px;
+  min-width: 110px;
+  width: 110px;
+  padding: 0 0.7rem 3px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  background-size: 100% 100%;
+}
+.rui-pill--ok {
+  --rui-n: url("sprites/pills/ok/normal.png");
+  --rui-h: url("sprites/pills/ok/hover.png");
+  --rui-p: url("sprites/pills/ok/pressed.png");
+  --rui-d: url("sprites/pills/ok/disabled.png");
+}
+.rui-pill--bad {
+  --rui-n: url("sprites/pills/bad/normal.png");
+  --rui-h: url("sprites/pills/bad/hover.png");
+  --rui-p: url("sprites/pills/bad/pressed.png");
+  --rui-d: url("sprites/pills/bad/disabled.png");
+}
+.rui-track {
+  position: relative;
+  height: 18px;
+  background: url("sprites/bar/track.png") center / 100% 100% no-repeat;
+}
+.rui-track__fill {
+  position: absolute;
+  left: 3.5%;
+  top: 24%;
+  bottom: 24%;
+  width: 0%;
+  background: url("sprites/bar/fill.png") left center / 100% 100% no-repeat;
+  transition: width 250ms var(--rui-ease, ease);
+  pointer-events: none;
+}

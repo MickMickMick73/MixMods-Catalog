@@ -1,0 +1,87 @@
+{
+  "canvas": {
+    "w": 1486,
+    "h": 980
+  },
+  "ovals": [
+    {
+      "id": "menu",
+      "left": 0.0404,
+      "top": 0.0367,
+      "width": 0.1144,
+      "height": 0.25
+    },
+    {
+      "id": "heli",
+      "left": 0.2032,
+      "top": 0.0367,
+      "width": 0.1137,
+      "height": 0.25
+    },
+    {
+      "id": "brad",
+      "left": 0.3654,
+      "top": 0.0367,
+      "width": 0.1131,
+      "height": 0.249
+    },
+    {
+      "id": "cargo",
+      "left": 0.5269,
+      "top": 0.0367,
+      "width": 0.1137,
+      "height": 0.25
+    },
+    {
+      "id": "drop",
+      "left": 0.6898,
+      "top": 0.0367,
+      "width": 0.1144,
+      "height": 0.25
+    },
+    {
+      "id": "ch47",
+      "left": 0.852,
+      "top": 0.0378,
+      "width": 0.1144,
+      "height": 0.249
+    }
+  ],
+  "fields": [
+    {
+      "id": "players",
+      "left": 0.0471,
+      "top": 0.3561,
+      "width": 0.9092,
+      "height": 0.1296
+    },
+    {
+      "id": "scrap",
+      "left": 0.0471,
+      "top": 0.5214,
+      "width": 0.4253,
+      "height": 0.1286
+    },
+    {
+      "id": "rp",
+      "left": 0.4933,
+      "top": 0.5214,
+      "width": 0.463,
+      "height": 0.1286
+    },
+    {
+      "id": "day",
+      "left": 0.0471,
+      "top": 0.6816,
+      "width": 0.9092,
+      "height": 0.1194
+    },
+    {
+      "id": "server",
+      "left": 0.0471,
+      "top": 0.8306,
+      "width": 0.9092,
+      "height": 0.1194
+    }
+  ]
+}

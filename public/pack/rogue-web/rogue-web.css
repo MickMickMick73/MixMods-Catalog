@@ -1,0 +1,37 @@
+/* RogueDepot.com chrome — flat neon AI, not leather / rivets */
+
+.rd-frame {
+  position: relative;
+  border: 24px solid transparent;
+  border-image-slice: 48 fill;
+  border-image-repeat: stretch;
+  background-color: transparent;
+}
+.rd-frame--neon {
+  border-image-source: url("frames/neon.png");
+  border-width: 28px;
+  border-image-slice: 56 fill;
+}
+.rd-frame--card {
+  border-image-source: url("frames/card.png");
+  border-width: 16px;
+  border-image-slice: 32 fill;
+}
+.rd-frame--pulse {
+  border-image-source: url("frames/pulse.png");
+  border-width: 20px;
+  border-image-slice: 40 fill;
+}
+
+.rd-panel {
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  padding: 11% 10% 13%;
+  min-height: 220px;
+}
+.rd-panel--bot { background-image: url("panels/bot.png"); }
+.rd-panel--ops { background-image: url("panels/ops.png"); }
+.rd-panel--night { background-image: url("panels/night.png"); }
+

@@ -1,0 +1,61 @@
+{
+  "icons": {
+    "heli": "sprites/icons/heli.png",
+    "brad": "sprites/icons/brad.png",
+    "cargo": "sprites/icons/cargo.png",
+    "drop": "sprites/icons/drop.png",
+    "ch47": "sprites/icons/ch47.png",
+    "home": "sprites/icons/home.png",
+    "guide": "sprites/icons/guide.png",
+    "tune": "sprites/icons/tune.png",
+    "gov": "sprites/icons/gov.png",
+    "shop": "sprites/icons/shop.png",
+    "world": "sprites/icons/world.png",
+    "apt": "sprites/icons/apt.png",
+    "bases": "sprites/icons/bases.png",
+    "mods": "sprites/icons/mods.png",
+    "scrap": "sprites/icons/scrap.png",
+    "rp": "sprites/icons/rp.png",
+    "players": "sprites/icons/players.png",
+    "admin": "sprites/icons/admin.png",
+    "menu": "sprites/icons/menu.png"
+  },
+  "tabs": {
+    "idle": {
+      "normal": "sprites/tabs/idle/normal.png",
+      "hover": "sprites/tabs/idle/hover.png",
+      "pressed": "sprites/tabs/idle/pressed.png",
+      "disabled": "sprites/tabs/idle/disabled.png"
+    },
+    "selected": {
+      "normal": "sprites/tabs/selected/normal.png",
+      "hover": "sprites/tabs/selected/hover.png",
+      "disabled": "sprites/tabs/selected/disabled.png",
+      "pressed": "sprites/tabs/selected/pressed.png"
+    }
+  },
+  "chips": {
+    "normal": "sprites/chips/normal.png",
+    "hover": "sprites/chips/hover.png",
+    "pressed": "sprites/chips/pressed.png",
+    "disabled": "sprites/chips/disabled.png"
+  },
+  "frames": {
+    "section": "sprites/frames/section.png",
+    "toast": "sprites/frames/toast.png",
+    "shell": "sprites/frames/shell.png"
+  },
+  "divider": "sprites/divider.png",
+  "close": {
+    "normal": "sprites/close/normal.png",
+    "hover": "sprites/close/hover.png",
+    "pressed": "sprites/close/pressed.png",
+    "disabled": "sprites/close/disabled.png"
+  },
+  "tiles": {
+    "normal": "sprites/tiles/normal.png",
+    "hover": "sprites/tiles/hover.png",
+    "selected": "sprites/tiles/selected.png",
+    "disabled": "sprites/tiles/disabled.png"
+  }
+}

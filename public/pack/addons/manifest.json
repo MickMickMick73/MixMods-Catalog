@@ -1,0 +1,35 @@
+{
+  "close": {
+    "normal": "sprites/close/normal.png",
+    "disabled": "sprites/close/disabled.png",
+    "hover": "sprites/close/hover.png",
+    "pressed": "sprites/close/pressed.png"
+  },
+  "pills": {
+    "ok": {
+      "normal": "sprites/pills/ok/normal.png",
+      "pressed": "sprites/pills/ok/pressed.png",
+      "hover": "sprites/pills/ok/hover.png",
+      "disabled": "sprites/pills/ok/disabled.png"
+    },
+    "bad": {
+      "normal": "sprites/pills/bad/normal.png",
+      "pressed": "sprites/pills/bad/pressed.png",
+      "hover": "sprites/pills/bad/hover.png",
+      "disabled": "sprites/pills/bad/disabled.png"
+    }
+  },
+  "bar": {
+    "track": "sprites/bar/track.png",
+    "fill": "sprites/bar/fill.png"
+  },
+  "icons": {
+    "coin": "sprites/icons/coin.png",
+    "teleport": "sprites/icons/teleport.png",
+    "raid": "sprites/icons/raid.png"
+  },
+  "textures": {
+    "panel": "textures/panel.png"
+  },
+  "divider": "sprites/divider.png"
+}

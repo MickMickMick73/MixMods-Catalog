@@ -1,0 +1,667 @@
+/* Rust Mod UI Kit — drop-in industrial survival HUD
+   Fan-made for Oxide / uMod plugins. Not affiliated with Facepunch. */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap");
+
+.rui-root, .rui-scope {
+  --rui-oxide: #ce422b;
+  --rui-oxide-deep: #8f2618;
+  --rui-oxide-hot: #e25a3c;
+  --rui-bone: #e8e4dc;
+  --rui-muted: #8c867c;
+  --rui-ink: #0c0b0a;
+  --rui-panel: #1c1916;
+  --rui-panel-2: #141210;
+  --rui-steel: #2a2622;
+  --rui-metal: #3a3530;
+  --rui-metal-hi: #5c564e;
+  --rui-olive: #5c6144;
+  --rui-olive-deep: #3d412c;
+  --rui-wood: #4a3728;
+  --rui-wood-hi: #6b4e38;
+  --rui-hazard: #8a1f16;
+  --rui-health: #a33b32;
+  --rui-hunger: #c47a3a;
+  --rui-thirst: #4a7c8c;
+  --rui-ok: #6b8f3e;
+  --rui-raise: 3px;
+  --rui-radius: 2px;
+  --rui-font: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --rui-body: "Barlow", "Segoe UI", sans-serif;
+  --rui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rui-quick: 120ms;
+  --rui-fast: 180ms;
+  color: var(--rui-bone);
+  font-family: var(--rui-body);
+  background: var(--rui-ink);
+}
+
+.rui-root { min-height: 100%; }
+
+/* ---------- BUTTONS ---------- */
+.rui-btn {
+  --rui-face: var(--rui-steel);
+  --rui-face-2: #1a1714;
+  --rui-edge: var(--rui-metal);
+  --rui-shade: #070605;
+  --rui-ink-on: var(--rui-bone);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border: 1px solid var(--rui-edge);
+  border-radius: var(--rui-radius);
+  color: var(--rui-ink-on);
+  font-family: var(--rui-font);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), transparent 38%),
+    linear-gradient(180deg, var(--rui-face) 0%, var(--rui-face-2) 100%);
+  box-shadow:
+    0 var(--rui-raise) 0 var(--rui-shade),
+    0 calc(var(--rui-raise) + 2px) 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transform: translateY(0);
+  transition:
+    transform var(--rui-quick) var(--rui-ease),
+    box-shadow var(--rui-quick) var(--rui-ease),
+    filter var(--rui-quick) var(--rui-ease),
+    background-color var(--rui-fast) var(--rui-ease),
+    border-color var(--rui-fast) var(--rui-ease);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+.rui-btn:focus-visible {
+  outline: 2px solid var(--rui-oxide);
+  outline-offset: 3px;
+}
+.rui-btn:hover:not(:disabled):not(.is-disabled) {
+  filter: brightness(1.08);
+  border-color: color-mix(in srgb, var(--rui-oxide) 55%, var(--rui-edge));
+}
+.rui-btn:active:not(:disabled):not(.is-disabled),
+.rui-btn.is-pressed {
+  transform: translateY(var(--rui-raise));
+  filter: brightness(0.86);
+  box-shadow:
+    0 0 0 var(--rui-shade),
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    inset 0 4px 10px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+.rui-btn:disabled,
+.rui-btn.is-disabled {
+  opacity: 0.42;
+  filter: grayscale(0.7);
+  cursor: not-allowed;
+  box-shadow: 0 1px 0 var(--rui-shade);
+  transform: none;
+}
+.rui-btn.is-selected {
+  box-shadow:
+    0 var(--rui-raise) 0 var(--rui-shade),
+    0 0 0 1px var(--rui-oxide),
+    inset 0 0 0 1px color-mix(in srgb, var(--rui-oxide) 70%, transparent);
+}
+
+/* Sheen sweep */
+.rui-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+  transform: skewX(-18deg) translateX(-120%);
+  transition: transform 420ms var(--rui-ease);
+  pointer-events: none;
+  z-index: 1;
+}
+.rui-btn:hover:not(:disabled)::before { transform: skewX(-18deg) translateX(340%); }
+
+/* Press flash */
+.rui-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 120%, rgba(206, 66, 43, 0.42), transparent 58%);
+  opacity: 0;
+  transition: opacity 90ms linear;
+  pointer-events: none;
+  z-index: 1;
+}
+.rui-btn:active:not(:disabled)::after,
+.rui-btn.is-pressed::after { opacity: 1; }
+
+.rui-btn > * { position: relative; z-index: 2; }
+
+.rui-btn--sm { min-height: 36px; padding: 0 0.8rem; font-size: 0.78rem; letter-spacing: 0.12em; }
+.rui-btn--md { min-height: 44px; }
+.rui-btn--lg { min-height: 52px; padding: 0 1.5rem; font-size: 1.05rem; }
+.rui-btn--xl { min-height: 60px; padding: 0 1.8rem; font-size: 1.15rem; letter-spacing: 0.16em; }
+.rui-btn--block { width: 100%; }
+
+/* Variants */
+.rui-btn--oxide {
+  --rui-face: #d24a32;
+  --rui-face-2: #9a2a1b;
+  --rui-edge: #5a1c14;
+  --rui-ink-on: #f4efe8;
+}
+.rui-btn--sheet {
+  --rui-face: #2c2824;
+  --rui-face-2: #171412;
+  --rui-edge: #ce422b;
+}
+.rui-btn--rivet {
+  --rui-face: #3a3732;
+  --rui-face-2: #1c1a17;
+  --rui-edge: #5a534c;
+}
+.rui-btn--rivet {
+  background-image:
+    radial-gradient(circle at 9px 9px, #8a847a 1.6px, #2a2622 2.2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #8a847a 1.6px, #2a2622 2.2px, transparent 2.5px),
+    radial-gradient(circle at 9px calc(100% - 9px), #8a847a 1.6px, #2a2622 2.2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #8a847a 1.6px, #2a2622 2.2px, transparent 2.5px),
+    linear-gradient(180deg, rgba(255,255,255,0.08), transparent 38%),
+    linear-gradient(180deg, var(--rui-face) 0%, var(--rui-face-2) 100%);
+}
+.rui-btn--crate {
+  --rui-face: #6b4e38;
+  --rui-face-2: #3a271c;
+  --rui-edge: #2a1c14;
+  --rui-ink-on: #f0e6d8;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(0,0,0,0.18) 18px 19px),
+    linear-gradient(180deg, rgba(255,255,255,0.07), transparent 40%),
+    linear-gradient(180deg, var(--rui-face), var(--rui-face-2));
+}
+.rui-btn--stencil {
+  --rui-face: #6a704e;
+  --rui-face-2: #3d412c;
+  --rui-edge: #2a2c1c;
+  --rui-ink-on: #e8e6d4;
+  box-shadow:
+    0 var(--rui-raise) 0 var(--rui-shade),
+    0 calc(var(--rui-raise) + 2px) 10px rgba(0,0,0,0.45),
+    inset 0 0 0 1px rgba(0,0,0,0.25),
+    inset 0 0 0 4px transparent;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.08), transparent 38%),
+    linear-gradient(180deg, var(--rui-face), var(--rui-face-2));
+  outline: 1px dashed color-mix(in srgb, var(--rui-bone) 35%, transparent);
+  outline-offset: -5px;
+}
+.rui-btn--hazard {
+  --rui-face: #9a241c;
+  --rui-face-2: #4e100c;
+  --rui-edge: #2a0c0a;
+  --rui-ink-on: #f3ece4;
+  background-image:
+    repeating-linear-gradient(-45deg, rgba(0,0,0,0.35) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, rgba(255,255,255,0.08), transparent 38%),
+    linear-gradient(180deg, var(--rui-face), var(--rui-face-2));
+}
+.rui-btn--ghost {
+  --rui-face: transparent;
+  --rui-face-2: transparent;
+  --rui-edge: var(--rui-oxide);
+  --rui-ink-on: var(--rui-oxide);
+  background: color-mix(in srgb, var(--rui-ink) 45%, transparent);
+  box-shadow:
+    0 var(--rui-raise) 0 #1a0a08,
+    inset 0 0 0 1px color-mix(in srgb, var(--rui-oxide) 40%, transparent);
+}
+.rui-btn--ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--rui-oxide) 16%, transparent);
+  color: var(--rui-bone);
+}
+.rui-btn--chamfer {
+  --rui-face: #2a2622;
+  --rui-face-2: #151311;
+  --rui-edge: var(--rui-oxide);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.rui-btn--tab {
+  --rui-face: #241f1c;
+  --rui-face-2: #14110f;
+  --rui-edge: #3a3530;
+  border-bottom-width: 3px;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  --rui-raise: 0px;
+  border-radius: 2px 2px 0 0;
+}
+.rui-btn--tab:hover:not(:disabled) { border-bottom-color: color-mix(in srgb, var(--rui-oxide) 60%, transparent); }
+.rui-btn--tab.is-selected,
+.rui-btn--tab[aria-selected="true"] {
+  border-bottom-color: var(--rui-oxide);
+  background: var(--rui-panel);
+}
+.rui-btn--bar {
+  --rui-face: #2a2622;
+  --rui-face-2: #151311;
+  width: 100%;
+  justify-content: flex-start;
+  letter-spacing: 0.16em;
+}
+.rui-btn--icon {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  --rui-face: #241f1c;
+  --rui-face-2: #14110f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rui-btn, .rui-btn::before, .rui-btn::after { transition: none; }
+  .rui-btn::before { display: none; }
+}
+
+/* ---------- SLOTS ---------- */
+.rui-slot {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  background:
+    linear-gradient(180deg, #1a1714, #0e0c0b);
+  border: 1px solid #3a3530;
+  border-radius: 2px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.04);
+  display: grid;
+  place-items: center;
+  color: var(--rui-muted);
+  transition: border-color var(--rui-fast) var(--rui-ease), box-shadow var(--rui-fast) var(--rui-ease);
+}
+.rui-slot:hover, .rui-slot.is-hover {
+  border-color: var(--rui-oxide);
+}
+.rui-slot.is-selected, .rui-slot--selected {
+  border-color: var(--rui-oxide);
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.55),
+    inset 0 0 0 1px var(--rui-oxide),
+    0 0 10px color-mix(in srgb, var(--rui-oxide) 40%, transparent);
+}
+.rui-slot.is-empty { color: #3a3530; }
+
+/* ---------- PANELS ---------- */
+.rui-panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), transparent 28%),
+    var(--rui-panel);
+  border: 1px solid var(--rui-metal);
+  border-radius: 4px;
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  color: var(--rui-bone);
+}
+.rui-panel--rivet {
+  background-image:
+    radial-gradient(circle at 10px 10px, #8a847a 1.7px, #2a2622 2.3px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #8a847a 1.7px, #2a2622 2.3px, transparent 2.6px),
+    radial-gradient(circle at 10px calc(100% - 10px), #8a847a 1.7px, #2a2622 2.3px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #8a847a 1.7px, #2a2622 2.3px, transparent 2.6px),
+    linear-gradient(180deg, rgba(255,255,255,0.03), transparent 28%);
+  background-color: var(--rui-panel);
+}
+.rui-panel--crate {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 28px, rgba(0,0,0,0.18) 28px 29px),
+    linear-gradient(180deg, #3d2a1e, #24170f);
+  border-color: #2a1c14;
+}
+.rui-panel--ghost {
+  background: color-mix(in srgb, var(--rui-ink) 72%, transparent);
+  border-color: var(--rui-oxide);
+}
+.rui-panel--hud {
+  background: color-mix(in srgb, #0c0b0a 88%, transparent);
+  border-color: #2e2a26;
+  box-shadow: none;
+}
+.rui-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--rui-bone) 10%, transparent);
+  background: color-mix(in srgb, #000 22%, transparent);
+}
+.rui-panel__title {
+  margin: 0;
+  font-family: var(--rui-font);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--rui-bone);
+}
+.rui-panel__body { padding: 0.9rem; }
+.rui-panel__close {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  --rui-raise: 1px;
+}
+
+/* ---------- BORDERS ---------- */
+.rui-border {
+  position: relative;
+  border-radius: 3px;
+}
+.rui-border--hairline { box-shadow: 0 0 0 1px color-mix(in srgb, var(--rui-bone) 14%, transparent); }
+.rui-border--double {
+  box-shadow:
+    0 0 0 1px var(--rui-metal),
+    inset 0 0 0 3px var(--rui-panel),
+    inset 0 0 0 4px var(--rui-metal);
+}
+.rui-border--rivet {
+  border: 1px solid var(--rui-metal-hi);
+  background-image:
+    radial-gradient(circle at 8px 8px, #8a847a 1.5px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 8px) 8px, #8a847a 1.5px, transparent 1.8px),
+    radial-gradient(circle at 8px calc(100% - 8px), #8a847a 1.5px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #8a847a 1.5px, transparent 1.8px);
+}
+.rui-border--brackets {
+  background:
+    linear-gradient(var(--rui-oxide), var(--rui-oxide)) top left / 16px 2px no-repeat,
+    linear-gradient(var(--rui-oxide), var(--rui-oxide)) top left / 2px 16px no-repeat,
+    linear-gradient(var(--rui-oxide), var(--rui-oxide)) top right / 16px 2px no-repeat,
+    linear-gradient(var(--rui-oxide), var(--rui-oxide)) top right / 2px 16px no-repeat,
+    linear-gradient(var(--rui-oxide), var(--rui-oxide)) bottom left / 16px 2px no-repeat,
+    linear-gradient(var(--rui-oxide), var(--rui-oxide)) bottom left / 2px 16px no-repeat,
+    linear-gradient(var(--rui-oxide), var(--rui-oxide)) bottom right / 16px 2px no-repeat,
+    linear-gradient(var(--rui-oxide), var(--rui-oxide)) bottom right / 2px 16px no-repeat;
+}
+.rui-border--bleed {
+  border: 1px solid #3a2a24;
+  box-shadow:
+    inset 0 0 24px color-mix(in srgb, var(--rui-oxide) 22%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--rui-oxide) 30%, transparent);
+}
+.rui-border--hazard {
+  border: 4px solid transparent;
+  background:
+    padding-box var(--rui-panel),
+    repeating-linear-gradient(-45deg, #1a0c0a 0 8px, var(--rui-oxide) 8px 16px) border-box;
+}
+.rui-border--stencil {
+  outline: 1px dashed color-mix(in srgb, var(--rui-bone) 40%, transparent);
+  outline-offset: -6px;
+  border: 1px solid var(--rui-metal);
+}
+.rui-border--bevel {
+  border: 1px solid #4a453e;
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,0.12),
+    inset -1px -1px 0 rgba(0,0,0,0.5);
+}
+
+/* ---------- BARS ---------- */
+.rui-bar {
+  height: 14px;
+  background: #0e0c0b;
+  border: 1px solid #3a3530;
+  border-radius: 1px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.55);
+}
+.rui-bar__fill {
+  height: 100%;
+  width: 0%;
+  transition: width 250ms var(--rui-ease);
+  background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent 45%), var(--rui-oxide);
+}
+.rui-bar__fill--health { background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent 45%), var(--rui-health); }
+.rui-bar__fill--hunger { background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent 45%), var(--rui-hunger); }
+.rui-bar__fill--thirst { background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent 45%), var(--rui-thirst); }
+.rui-bar__fill--ok { background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent 45%), var(--rui-ok); }
+
+/* ---------- TOGGLE ---------- */
+.rui-toggle {
+  --rui-raise: 2px;
+  width: 64px;
+  min-height: 32px;
+  padding: 0 6px;
+  justify-content: flex-start;
+  --rui-face: #2a2622;
+  --rui-face-2: #151311;
+}
+.rui-toggle__knob {
+  width: 20px;
+  height: 20px;
+  background: var(--rui-muted);
+  border: 1px solid #1a1714;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  transition: transform var(--rui-fast) var(--rui-ease), background var(--rui-fast) var(--rui-ease);
+}
+.rui-toggle.is-on { --rui-face: #8f2618; --rui-face-2: #5a1c14; }
+.rui-toggle.is-on .rui-toggle__knob {
+  transform: translateX(28px);
+  background: var(--rui-oxide);
+}
+
+/* ---------- INPUT ---------- */
+.rui-input {
+  height: 44px;
+  width: 100%;
+  padding: 0 0.75rem;
+  background: #0e0c0b;
+  border: 1px solid var(--rui-metal);
+  border-radius: 2px;
+  color: var(--rui-bone);
+  font-family: var(--rui-body);
+  font-size: 0.95rem;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.45);
+}
+.rui-input:focus {
+  outline: none;
+  border-color: var(--rui-oxide);
+}
+.rui-label {
+  display: block;
+  font-family: var(--rui-font);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rui-muted);
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- EFFECTS ---------- */
+.rui-fx-scanlines { position: relative; }
+.rui-fx-scanlines::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0,0,0,0.16) 2px 3px
+  );
+  opacity: 0.45;
+  z-index: 4;
+}
+.rui-fx-grit { position: relative; }
+.rui-fx-grit::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: url("textures/rust.png");
+  background-size: 280px;
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+  z-index: 3;
+}
+.rui-fx-glow { box-shadow: 0 0 18px color-mix(in srgb, var(--rui-oxide) 45%, transparent); }
+.rui-fx-vignette { box-shadow: inset 0 0 48px rgba(0,0,0,0.55); }
+.rui-fx-pulse { animation: rui-pulse 1.8s var(--rui-ease) infinite; }
+@keyframes rui-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rui-oxide) 0%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--rui-oxide) 35%, transparent); }
+}
+.rui-fx-dust::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: auto 10% -4px 10%;
+  height: 8px;
+  background: radial-gradient(ellipse at center, rgba(206,66,43,0.45), transparent 70%);
+  opacity: 0;
+}
+.rui-btn:active.rui-fx-dust::after { opacity: 1; }
+
+/* ---------- SPRITE BUTTONS (PNG plates) ---------- */
+.rui-sprite {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  min-width: 160px;
+  padding: 0.4rem 1.4rem 0.7rem;
+  border: 0;
+  background-color: transparent;
+  background-image: var(--rui-n);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: var(--rui-bone);
+  font-family: var(--rui-font);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px #000, 0 0 8px rgba(0,0,0,0.6);
+  transition: transform 110ms var(--rui-ease), filter 110ms var(--rui-ease);
+}
+.rui-sprite:hover:not(:disabled) {
+  background-image: var(--rui-h, var(--rui-n));
+  filter: brightness(1.05);
+}
+.rui-sprite:active:not(:disabled),
+.rui-sprite.is-pressed {
+  background-image: var(--rui-p, var(--rui-n));
+  transform: translateY(3px) scale(0.985);
+  filter: brightness(0.9);
+  text-shadow: 0 0 1px #000;
+}
+.rui-sprite:disabled {
+  background-image: var(--rui-d, var(--rui-n));
+  filter: grayscale(0.8) brightness(0.7);
+  cursor: not-allowed;
+}
+.rui-sprite--lg { min-height: 72px; min-width: 220px; font-size: 1.1rem; }
+
+.rui-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 0.45rem;
+  font-family: var(--rui-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--rui-steel);
+  border: 1px solid var(--rui-metal);
+  color: var(--rui-muted);
+}
+.rui-badge--oxide { background: var(--rui-oxide-deep); border-color: var(--rui-oxide); color: var(--rui-bone); }
+
+.rui-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--rui-bone) 16%, transparent), transparent);
+  border: 0;
+}
+
+.rui-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 64px);
+  gap: 6px;
+}
+
+/* ---------- ADDONS ---------- */
+.rui-panel--fill {
+  background-image:
+    linear-gradient(180deg, rgba(12, 11, 10, 0.42), rgba(12, 11, 10, 0.58)),
+    url("textures/panel.png");
+  background-size: auto, 220px;
+  background-color: var(--rui-panel);
+}
+.rui-rule {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 0;
+  border: 0;
+  background: url("addons/sprites/divider.png") center / 100% 100% no-repeat;
+}
+.rui-close {
+  --rui-n: url("addons/sprites/close/normal.png");
+  --rui-h: url("addons/sprites/close/hover.png");
+  --rui-p: url("addons/sprites/close/pressed.png");
+  --rui-d: url("addons/sprites/close/disabled.png");
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 0 2px;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+.rui-pill {
+  min-height: 42px;
+  height: 42px;
+  min-width: 110px;
+  width: 110px;
+  padding: 0 0.7rem 3px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  background-size: 100% 100%;
+}
+.rui-pill--ok {
+  --rui-n: url("addons/sprites/pills/ok/normal.png");
+  --rui-h: url("addons/sprites/pills/ok/hover.png");
+  --rui-p: url("addons/sprites/pills/ok/pressed.png");
+  --rui-d: url("addons/sprites/pills/ok/disabled.png");
+}
+.rui-pill--bad {
+  --rui-n: url("addons/sprites/pills/bad/normal.png");
+  --rui-h: url("addons/sprites/pills/bad/hover.png");
+  --rui-p: url("addons/sprites/pills/bad/pressed.png");
+  --rui-d: url("addons/sprites/pills/bad/disabled.png");
+}
+.rui-track {
+  position: relative;
+  height: 18px;
+  background: url("addons/sprites/bar/track.png") center / 100% 100% no-repeat;
+}
+.rui-track__fill {
+  position: absolute;
+  left: 3.5%;
+  top: 24%;
+  bottom: 24%;
+  width: 0%;
+  background: url("addons/sprites/bar/fill.png") left center / 100% 100% no-repeat;
+  transition: width 250ms var(--rui-ease);
+  pointer-events: none;
+}
+

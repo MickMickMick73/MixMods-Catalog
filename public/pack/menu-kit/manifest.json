@@ -1,0 +1,184 @@
+{
+  "mixmods": {
+    "buttons": {
+      "sheet": {
+        "normal": "mixmods/buttons/sheet/normal.png",
+        "hover": "mixmods/buttons/sheet/hover.png",
+        "pressed": "mixmods/buttons/sheet/pressed.png",
+        "disabled": "mixmods/buttons/sheet/disabled.png"
+      },
+      "copper": {
+        "normal": "mixmods/buttons/copper/normal.png",
+        "hover": "mixmods/buttons/copper/hover.png",
+        "pressed": "mixmods/buttons/copper/pressed.png",
+        "disabled": "mixmods/buttons/copper/disabled.png"
+      },
+      "leather": {
+        "normal": "mixmods/buttons/leather/normal.png",
+        "hover": "mixmods/buttons/leather/hover.png",
+        "pressed": "mixmods/buttons/leather/pressed.png",
+        "disabled": "mixmods/buttons/leather/disabled.png"
+      },
+      "bone": {
+        "normal": "mixmods/buttons/bone/normal.png",
+        "hover": "mixmods/buttons/bone/hover.png",
+        "pressed": "mixmods/buttons/bone/pressed.png",
+        "disabled": "mixmods/buttons/bone/disabled.png"
+      },
+      "brass": {
+        "normal": "mixmods/buttons/brass/normal.png",
+        "hover": "mixmods/buttons/brass/hover.png",
+        "pressed": "mixmods/buttons/brass/pressed.png",
+        "disabled": "mixmods/buttons/brass/disabled.png"
+      },
+      "charcoal": {
+        "normal": "mixmods/buttons/charcoal/normal.png",
+        "hover": "mixmods/buttons/charcoal/hover.png",
+        "pressed": "mixmods/buttons/charcoal/pressed.png",
+        "disabled": "mixmods/buttons/charcoal/disabled.png"
+      },
+      "olive": {
+        "normal": "mixmods/buttons/olive/normal.png",
+        "hover": "mixmods/buttons/olive/hover.png",
+        "pressed": "mixmods/buttons/olive/pressed.png",
+        "disabled": "mixmods/buttons/olive/disabled.png"
+      },
+      "tread": {
+        "normal": "mixmods/buttons/tread/normal.png",
+        "hover": "mixmods/buttons/tread/hover.png",
+        "pressed": "mixmods/buttons/tread/pressed.png",
+        "disabled": "mixmods/buttons/tread/disabled.png"
+      },
+      "iron": {
+        "normal": "mixmods/buttons/iron/normal.png",
+        "hover": "mixmods/buttons/iron/hover.png",
+        "pressed": "mixmods/buttons/iron/pressed.png",
+        "disabled": "mixmods/buttons/iron/disabled.png"
+      },
+      "zinc": {
+        "normal": "mixmods/buttons/zinc/normal.png",
+        "hover": "mixmods/buttons/zinc/hover.png",
+        "pressed": "mixmods/buttons/zinc/pressed.png",
+        "disabled": "mixmods/buttons/zinc/disabled.png"
+      },
+      "oil": {
+        "normal": "mixmods/buttons/oil/normal.png",
+        "hover": "mixmods/buttons/oil/hover.png",
+        "pressed": "mixmods/buttons/oil/pressed.png",
+        "disabled": "mixmods/buttons/oil/disabled.png"
+      }
+    },
+    "frames": {
+      "rivet": "mixmods/frames/rivet.png",
+      "double": "mixmods/frames/double.png",
+      "brackets": "mixmods/frames/brackets.png",
+      "bleed": "mixmods/frames/bleed.png",
+      "hazard": "mixmods/frames/hazard.png",
+      "stencil": "mixmods/frames/stencil.png",
+      "bevel": "mixmods/frames/bevel.png",
+      "hairline": "mixmods/frames/hairline.png",
+      "olive": "mixmods/frames/olive.png",
+      "tread": "mixmods/frames/tread.png",
+      "iron": "mixmods/frames/iron.png",
+      "zinc": "mixmods/frames/zinc.png",
+      "oil": "mixmods/frames/oil.png"
+    },
+    "panels": {
+      "outpost": "mixmods/panels/outpost.png",
+      "scrap": "mixmods/panels/scrap.png",
+      "heli": "mixmods/panels/heli.png",
+      "cargo": "mixmods/panels/cargo.png",
+      "bunker": "mixmods/panels/bunker.png"
+    }
+  },
+  "rogue": {
+    "buttons": {
+      "depot": {
+        "normal": "rogue/buttons/depot/normal.png",
+        "hover": "rogue/buttons/depot/hover.png",
+        "pressed": "rogue/buttons/depot/pressed.png",
+        "disabled": "rogue/buttons/depot/disabled.png"
+      },
+      "hide": {
+        "normal": "rogue/buttons/hide/normal.png",
+        "hover": "rogue/buttons/hide/hover.png",
+        "pressed": "rogue/buttons/hide/pressed.png",
+        "disabled": "rogue/buttons/hide/disabled.png"
+      },
+      "amber": {
+        "normal": "rogue/buttons/amber/normal.png",
+        "hover": "rogue/buttons/amber/hover.png",
+        "pressed": "rogue/buttons/amber/pressed.png",
+        "disabled": "rogue/buttons/amber/disabled.png"
+      },
+      "rustbleed": {
+        "normal": "rogue/buttons/rustbleed/normal.png",
+        "hover": "rogue/buttons/rustbleed/hover.png",
+        "pressed": "rogue/buttons/rustbleed/pressed.png",
+        "disabled": "rogue/buttons/rustbleed/disabled.png"
+      },
+      "night": {
+        "normal": "rogue/buttons/night/normal.png",
+        "hover": "rogue/buttons/night/hover.png",
+        "pressed": "rogue/buttons/night/pressed.png",
+        "disabled": "rogue/buttons/night/disabled.png"
+      },
+      "brasslock": {
+        "normal": "rogue/buttons/brasslock/normal.png",
+        "hover": "rogue/buttons/brasslock/hover.png",
+        "pressed": "rogue/buttons/brasslock/pressed.png",
+        "disabled": "rogue/buttons/brasslock/disabled.png"
+      }
+    },
+    "frames": {
+      "depot": "rogue/frames/depot.png",
+      "leather": "rogue/frames/leather.png",
+      "amber": "rogue/frames/amber.png",
+      "rust": "rogue/frames/rust.png"
+    }
+  },
+  "classic": {
+    "buttons": {
+      "oxide": {
+        "normal": "classic/buttons/oxide/normal.png",
+        "hover": "classic/buttons/oxide/hover.png",
+        "pressed": "classic/buttons/oxide/pressed.png",
+        "disabled": "classic/buttons/oxide/disabled.png"
+      },
+      "rivet": {
+        "normal": "classic/buttons/rivet/normal.png",
+        "hover": "classic/buttons/rivet/hover.png",
+        "pressed": "classic/buttons/rivet/pressed.png",
+        "disabled": "classic/buttons/rivet/disabled.png"
+      },
+      "crate": {
+        "normal": "classic/buttons/crate/normal.png",
+        "hover": "classic/buttons/crate/hover.png",
+        "pressed": "classic/buttons/crate/pressed.png",
+        "disabled": "classic/buttons/crate/disabled.png"
+      },
+      "stencil": {
+        "normal": "classic/buttons/stencil/normal.png",
+        "hover": "classic/buttons/stencil/hover.png",
+        "pressed": "classic/buttons/stencil/pressed.png",
+        "disabled": "classic/buttons/stencil/disabled.png"
+      },
+      "hazard": {
+        "normal": "classic/buttons/hazard/normal.png",
+        "hover": "classic/buttons/hazard/hover.png",
+        "pressed": "classic/buttons/hazard/pressed.png",
+        "disabled": "classic/buttons/hazard/disabled.png"
+      },
+      "ghost": {
+        "normal": "classic/buttons/ghost/normal.png",
+        "hover": "classic/buttons/ghost/hover.png",
+        "pressed": "classic/buttons/ghost/pressed.png",
+        "disabled": "classic/buttons/ghost/disabled.png"
+      }
+    },
+    "frames": {
+      "panel": "classic/frames/panel.png",
+      "hud": "classic/frames/hud.png"
+    }
+  }
+}

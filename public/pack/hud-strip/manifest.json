@@ -1,0 +1,28 @@
+{
+  "name": "Rust Mod UI HUD Strip",
+  "version": "1.0.0",
+  "frame": { "file": "hud_frame.png", "width": 960, "height": 480, "slice": 48 },
+  "panel": { "file": "panel.png", "width": 960, "height": 480 },
+  "wells": {
+    "off": "well_off.png",
+    "on": "well_on.png",
+    "size": 512
+  },
+  "icons": {
+    "size": 256,
+    "menu": "icon_menu.png",
+    "heli_on": "icon_heli_on.png",
+    "heli_off": "icon_heli_off.png",
+    "brad_on": "icon_brad_on.png",
+    "brad_off": "icon_brad_off.png",
+    "cargo_on": "icon_cargo_on.png",
+    "cargo_off": "icon_cargo_off.png",
+    "drop_on": "icon_drop_on.png",
+    "drop_off": "icon_drop_off.png",
+    "ch47_on": "icon_ch47_on.png",
+    "ch47_off": "icon_ch47_off.png",
+    "players": "icon_players.png",
+    "scrap": "icon_scrap.png",
+    "rp": "icon_rp.png"
+  }
+}

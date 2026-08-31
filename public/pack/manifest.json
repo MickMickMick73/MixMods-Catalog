@@ -1,0 +1,79 @@
+{
+  "buttons": {
+    "oxide": {
+      "normal": "sprites/buttons/oxide/normal.png",
+      "hover": "sprites/buttons/oxide/hover.png",
+      "pressed": "sprites/buttons/oxide/pressed.png",
+      "disabled": "sprites/buttons/oxide/disabled.png"
+    },
+    "rivet": {
+      "normal": "sprites/buttons/rivet/normal.png",
+      "hover": "sprites/buttons/rivet/hover.png",
+      "pressed": "sprites/buttons/rivet/pressed.png",
+      "disabled": "sprites/buttons/rivet/disabled.png"
+    },
+    "crate": {
+      "normal": "sprites/buttons/crate/normal.png",
+      "hover": "sprites/buttons/crate/hover.png",
+      "pressed": "sprites/buttons/crate/pressed.png",
+      "disabled": "sprites/buttons/crate/disabled.png"
+    },
+    "stencil": {
+      "normal": "sprites/buttons/stencil/normal.png",
+      "hover": "sprites/buttons/stencil/hover.png",
+      "pressed": "sprites/buttons/stencil/pressed.png",
+      "disabled": "sprites/buttons/stencil/disabled.png"
+    },
+    "hazard": {
+      "normal": "sprites/buttons/hazard/normal.png",
+      "hover": "sprites/buttons/hazard/hover.png",
+      "pressed": "sprites/buttons/hazard/pressed.png",
+      "disabled": "sprites/buttons/hazard/disabled.png"
+    },
+    "ghost": {
+      "normal": "sprites/buttons/ghost/normal.png",
+      "pressed": "sprites/buttons/ghost/pressed.png",
+      "disabled": "sprites/buttons/ghost/disabled.png",
+      "hover": "sprites/buttons/ghost/hover.png"
+    }
+  },
+  "slots": {
+    "normal": "sprites/slots/normal.png",
+    "selected": "sprites/slots/selected.png",
+    "disabled": "sprites/slots/disabled.png"
+  },
+  "frames": {
+    "panel": "sprites/frames/panel.png",
+    "hud": "sprites/frames/hud.png"
+  },
+  "icons": {
+    "hammer": "sprites/icons/hammer.png",
+    "backpack": "sprites/icons/backpack.png",
+    "heart": "sprites/icons/heart.png",
+    "food": "sprites/icons/food.png",
+    "water": "sprites/icons/water.png",
+    "bed": "sprites/icons/bed.png",
+    "gear": "sprites/icons/gear.png",
+    "rifle": "sprites/icons/rifle.png",
+    "skull": "sprites/icons/skull.png",
+    "lock": "sprites/icons/lock.png",
+    "map": "sprites/icons/map.png",
+    "radio": "sprites/icons/radio.png",
+    "door": "sprites/icons/door.png",
+    "flame": "sprites/icons/flame.png",
+    "wrench": "sprites/icons/wrench.png",
+    "close": "sprites/icons/close.png",
+    "sheet": "sprites/icons/sheet.png"
+  },
+  "brackets": {
+    "tl": "sprites/brackets/tl.png",
+    "tr": "sprites/brackets/tr.png",
+    "bl": "sprites/brackets/bl.png",
+    "br": "sprites/brackets/br.png"
+  },
+  "textures": {
+    "metal": "textures/metal.png",
+    "wood": "textures/wood.png",
+    "rust": "textures/rust.png"
+  }
+}

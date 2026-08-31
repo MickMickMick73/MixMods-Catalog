@@ -1,0 +1,29 @@
+{
+  "name": "Rust Mod UI HUD Panel",
+  "version": "3.0.0",
+  "panel": { "file": "hud_panel.png", "width": 1486, "height": 980 },
+  "plate": { "file": "hud_plate.png", "width": 960, "height": 480 },
+  "slots": "slots.json",
+  "glow": "oval_glow.png",
+  "icons": {
+    "size": 256,
+    "menu": "icon_menu.png",
+    "heli_on": "icon_heli_on.png",
+    "heli_off": "icon_heli_off.png",
+    "brad_on": "icon_brad_on.png",
+    "brad_off": "icon_brad_off.png",
+    "cargo_on": "icon_cargo_on.png",
+    "cargo_off": "icon_cargo_off.png",
+    "drop_on": "icon_drop_on.png",
+    "drop_off": "icon_drop_off.png",
+    "ch47_on": "icon_ch47_on.png",
+    "ch47_off": "icon_ch47_off.png",
+    "players": "icon_players.png",
+    "sleep": "icon_sleep.png",
+    "queue": "icon_queue.png",
+    "scrap": "icon_scrap.png",
+    "rp": "icon_rp.png",
+    "clock": "icon_clock.png",
+    "grid": "icon_grid.png"
+  }
+}

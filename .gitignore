@@ -1,0 +1,15 @@
+node_modules
+.vercel
+.tanstack
+.env
+.env.*
+!.env.example
+*.log
+artifacts
+attachments
+screenshots
+.grok
+.project_id
+.DS_Store
+dist
+.nitro

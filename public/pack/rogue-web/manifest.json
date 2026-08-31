@@ -1,0 +1,37 @@
+{
+  "theme": {
+    "bg": "#050508",
+    "crimson": "#DC143C",
+    "panel": "#0a0a10"
+  },
+  "buttons": {
+    "pulse": {
+      "normal": "buttons/pulse/normal.png",
+      "hover": "buttons/pulse/hover.png",
+      "pressed": "buttons/pulse/pressed.png",
+      "disabled": "buttons/pulse/disabled.png"
+    },
+    "ghost": {
+      "normal": "buttons/ghost/normal.png",
+      "hover": "buttons/ghost/hover.png",
+      "pressed": "buttons/ghost/pressed.png",
+      "disabled": "buttons/ghost/disabled.png"
+    },
+    "neon": {
+      "normal": "buttons/neon/normal.png",
+      "hover": "buttons/neon/hover.png",
+      "pressed": "buttons/neon/pressed.png",
+      "disabled": "buttons/neon/disabled.png"
+    }
+  },
+  "frames": {
+    "neon": "frames/neon.png",
+    "card": "frames/card.png",
+    "pulse": "frames/pulse.png"
+  },
+  "panels": {
+    "bot": "panels/bot.png",
+    "ops": "panels/ops.png",
+    "night": "panels/night.png"
+  }
+}

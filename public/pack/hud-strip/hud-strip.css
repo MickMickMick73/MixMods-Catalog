@@ -1,0 +1,135 @@
+/* Mix overlay HUD strip — urls relative to this folder. Wells and icons are 1:1; never stretch. */
+
+.ohud-stage {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  border: 1px solid var(--rui-metal);
+  background:
+    linear-gradient(180deg, rgba(12, 11, 10, 0.1), rgba(12, 11, 10, 0.4)),
+    url("world.jpg") center / cover no-repeat;
+}
+.ohud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 340px;
+  max-width: calc(100% - 24px);
+  padding: 10px 12px 10px;
+  border: 16px solid transparent;
+  border-image-source: url("hud_frame.png");
+  border-image-slice: 48 fill;
+  border-image-width: 16px;
+  background: url("panel.png") center / cover no-repeat;
+  font-family: var(--rui-body);
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--rui-bone);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+.ohud-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.ohud-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 0;
+  background: url("well_off.png") center / 100% 100% no-repeat;
+  cursor: pointer;
+}
+.ohud-well:hover {
+  filter: brightness(1.08);
+}
+.ohud-well:active {
+  transform: translateY(1px) scale(0.97);
+}
+.ohud-well.is-on {
+  background-image: url("well_on.png");
+  filter: none;
+}
+.ohud-well img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #000);
+}
+.ohud-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.ohud-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.ohud-row img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.ohud-grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ohud-muted {
+  color: var(--rui-muted);
+  font-family: var(--rui-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ohud-scrap {
+  color: var(--rui-oxide-hot);
+  font-family: var(--rui-font);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+.ohud-rp {
+  color: var(--rui-hunger);
+  font-family: var(--rui-font);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+.ohud-server {
+  margin: 0;
+  font-family: var(--rui-font);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rui-muted);
+}
+.ohud-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  margin: 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--rui-bone) 72%, transparent);
+  text-shadow: 0 1px 2px #000;
+}
+@media (min-width: 860px) {
+  .mix-stage {
+    grid-template-columns: 1fr;
+  }
+  .ohud-stage {
+    min-height: 320px;
+  }
+}

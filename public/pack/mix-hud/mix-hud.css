@@ -1,0 +1,304 @@
+/* Mix Server Pack HUD — load after rust-ui.css. Relative urls from this folder. */
+
+.mix-window {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(12, 11, 10, 0.55), rgba(12, 11, 10, 0.72)),
+    url("textures/panel.png");
+  background-size: auto, 220px;
+  border: 22px solid transparent;
+  border-image: url("sprites/frames/window.png") 14% fill;
+  color: var(--rui-bone);
+  font-family: var(--rui-body);
+}
+.mix-window__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0.6rem 0.55rem;
+  min-height: 48px;
+}
+.mix-window__title {
+  margin: 0;
+  font-family: var(--rui-font);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+.mix-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0 0.4rem 0.15rem;
+}
+.mix-tab {
+  /* urls resolved by rust-ui.css (.rui-sprite) — keep this folder named mix-hud beside rust-ui.css */
+  --rui-n: url("mix-hud/sprites/tabs/idle/normal.png");
+  --rui-h: url("mix-hud/sprites/tabs/idle/hover.png");
+  --rui-p: url("mix-hud/sprites/tabs/idle/pressed.png");
+  --rui-d: url("mix-hud/sprites/tabs/idle/disabled.png");
+  min-width: 92px;
+  width: 92px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 0.4rem 3px;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  background-size: 100% 100%;
+  flex-shrink: 0;
+}
+.mix-tab.is-on {
+  --rui-n: url("mix-hud/sprites/tabs/selected/normal.png");
+  --rui-h: url("mix-hud/sprites/tabs/selected/hover.png");
+  --rui-p: url("mix-hud/sprites/tabs/selected/pressed.png");
+  --rui-d: url("mix-hud/sprites/tabs/selected/disabled.png");
+  color: #fff8f0;
+}
+.mix-tab img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #000);
+}
+.mix-rule {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 0;
+  border: 0;
+  background: url("sprites/divider.png") center / 100% 100% no-repeat;
+}
+.mix-body {
+  padding: 0.75rem 0.9rem 1rem;
+}
+.mix-chip {
+  --rui-n: url("mix-hud/sprites/chips/normal.png");
+  --rui-h: url("mix-hud/sprites/chips/hover.png");
+  --rui-p: url("mix-hud/sprites/chips/pressed.png");
+  --rui-d: url("mix-hud/sprites/chips/disabled.png");
+  min-width: 58px;
+  width: 58px;
+  min-height: 26px;
+  height: 26px;
+  padding: 0 0.2rem 2px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  background-size: 100% 100%;
+}
+.mix-chip.is-on {
+  filter: brightness(1.12) saturate(1.15);
+}
+.mix-chip--menu {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  gap: 0.35rem;
+}
+.mix-toast {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 26px 22px 20px;
+  border: 0;
+  background: var(--rui-ink);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+  font-family: var(--rui-body);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--rui-bone);
+}
+.mix-toast::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("sprites/frames/shell.png") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+.mix-toast > * {
+  position: relative;
+  z-index: 1;
+}
+.mix-toast__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.mix-toast__kicker {
+  font-family: var(--rui-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rui-muted);
+}
+.mix-toast__scrap {
+  color: var(--rui-oxide-hot);
+  font-family: var(--rui-font);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+.mix-toast__rp {
+  color: var(--rui-hunger);
+  font-family: var(--rui-font);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+.mix-events {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.mix-event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--rui-bone);
+  cursor: pointer;
+}
+.mix-event__face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url("sprites/tiles/normal.png") center / 100% 100% no-repeat;
+  transition: transform 110ms var(--rui-ease), filter 110ms var(--rui-ease);
+}
+.mix-event:hover .mix-event__face {
+  background-image: url("sprites/tiles/hover.png");
+  filter: brightness(1.06);
+}
+.mix-event:active .mix-event__face {
+  transform: translateY(2px) scale(0.97);
+}
+.mix-event.is-on .mix-event__face {
+  background-image: url("sprites/tiles/selected.png");
+}
+.mix-event__face img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px #000);
+  pointer-events: none;
+}
+.mix-event__label {
+  font-family: var(--rui-font);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 1px 1px #000;
+}
+.mix-menu {
+  --rui-n: url("mix-hud/sprites/chips/normal.png");
+  --rui-h: url("mix-hud/sprites/chips/hover.png");
+  --rui-p: url("mix-hud/sprites/chips/pressed.png");
+  --rui-d: url("mix-hud/sprites/chips/disabled.png");
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  height: 48px;
+  margin-top: 6px;
+  padding: 4px 8px 6px;
+  gap: 1px;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  background-size: 100% 100%;
+}
+.mix-menu img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.mix-card {
+  position: relative;
+  padding: 10px 12px;
+  border: 14px solid transparent;
+  border-image: url("sprites/frames/section.png") 12% fill;
+  background: rgba(42, 32, 14, 0.55);
+}
+.mix-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.mix-row + .mix-row {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(206, 66, 43, 0.28);
+}
+.mix-ico {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.mix-ico--sm {
+  width: 22px;
+  height: 22px;
+}
+.mix-meta {
+  min-width: 0;
+  flex: 1 1 90px;
+}
+.mix-meta strong {
+  display: block;
+  font-family: var(--rui-font);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mix-meta span {
+  color: var(--rui-muted);
+  font-size: 0.75rem;
+}
+.mix-close {
+  --rui-n: url("mix-hud/sprites/close/normal.png");
+  --rui-h: url("mix-hud/sprites/close/hover.png");
+  --rui-p: url("mix-hud/sprites/close/pressed.png");
+  --rui-d: url("mix-hud/sprites/close/disabled.png");
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 0 2px;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+.mix-action {
+  min-width: 92px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 0.7rem 3px;
+  font-size: 0.72rem;
+}
+.mix-stage {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 860px) {
+  .mix-stage {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+}
