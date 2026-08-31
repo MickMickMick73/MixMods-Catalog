@@ -3,7 +3,7 @@ import { Download, Github, MapPin } from "lucide-react";
 import { MixHud } from "@/components/catalog/MixHud";
 import { RustButton } from "@/components/kit/RustButton";
 import { SpriteButton } from "@/components/kit/SpriteButton";
-import { BUTTON_STYLES, ICONS, MIX_MENU_BUTTONS, MIX_PANELS, ROGUE_MENU_BUTTONS, ROGUE_WEB_BUTTONS, ROGUE_WEB_FRAMES, ROGUE_WEB_PANELS, ZOMBIE_BUTTONS, ZOMBIE_FRAMES, ZOMBIE_PANELS } from "@/lib/kit/catalog";
+import { BUTTON_STYLES, FONT_SETS, ICONS, MIX_MENU_BUTTONS, MIX_PANELS, ROGUE_MENU_BUTTONS, ROGUE_WEB_BUTTONS, ROGUE_WEB_FRAMES, ROGUE_WEB_PANELS, ZOMBIE_BUTTONS, ZOMBIE_FRAMES, ZOMBIE_PANELS } from "@/lib/kit/catalog";
 import { MODS, REPOS } from "@/lib/mixmods/content";
 
 const NAV = [
@@ -121,7 +121,17 @@ export function MixModsSite() {
 
         <section id="kit" className="border-y border-border bg-surface/40">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <p className="font-display text-xs tracking-widest text-primary uppercase">02 · Chrome</p>
+            <p className="mt-10 font-display text-xs tracking-widest text-primary uppercase">Font sets</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {FONT_SETS.map((f) => (
+                <article key={f.id} className={`ft-set ft-set--${f.id} border border-border bg-bg/70 p-4`}>
+                  <p className="ft-kicker">{f.kicker}</p>
+                  <h3 className="ft-title mt-1 text-2xl">{f.name}</h3>
+                  <p className="ft-body mt-2">{f.sample}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-8 font-display text-xs tracking-widest text-primary uppercase">02 · Chrome</p>
             <h2 className="mt-1 font-display text-3xl font-semibold tracking-wide uppercase">UI kit on this page</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
               Oxide plates, rivet, crate, stencil, hazard — press them. These are the same sprites the plugins drop into CUI.

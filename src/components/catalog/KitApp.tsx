@@ -11,7 +11,7 @@ import { SpriteButton } from "@/components/kit/SpriteButton";
 import { CopyChip } from "@/components/kit/CopyChip";
 import { HudPlayground } from "@/components/catalog/HudPlayground";
 import { MixHud } from "@/components/catalog/MixHud";
-import { BORDERS, BUTTON_STYLES, EFFECTS, ICONS, MIX_ICONS, MIX_MENU_BUTTONS, MIX_MENU_FRAMES, MIX_PANELS, ROGUE_MENU_BUTTONS, ROGUE_MENU_FRAMES, ROGUE_WEB_BUTTONS, ROGUE_WEB_FRAMES, ROGUE_WEB_PANELS, TOKENS, ZOMBIE_BUTTONS, ZOMBIE_FRAMES, ZOMBIE_PANELS } from "@/lib/kit/catalog";
+import { BORDERS, BUTTON_STYLES, EFFECTS, FONT_SETS, ICONS, MIX_ICONS, MIX_MENU_BUTTONS, MIX_MENU_FRAMES, MIX_PANELS, ROGUE_MENU_BUTTONS, ROGUE_MENU_FRAMES, ROGUE_WEB_BUTTONS, ROGUE_WEB_FRAMES, ROGUE_WEB_PANELS, TOKENS, ZOMBIE_BUTTONS, ZOMBIE_FRAMES, ZOMBIE_PANELS } from "@/lib/kit/catalog";
 import { getMuted, setMuted } from "@/lib/kit/sound";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,7 @@ const NAV = [
   { id: "rogue", label: "Rogue" },
   { id: "mix", label: "MiX HUD" },
   { id: "effects", label: "Effects" },
+  { id: "fonts", label: "Fonts" },
   { id: "hud", label: "HUD" },
   { id: "oxide", label: "Oxide" },
 ];
@@ -362,6 +363,31 @@ export function KitApp() {
               <Download className="size-3.5" />
               Menu zip
             </a>
+          </div>
+        </section>
+
+        <section id="fonts" className="scroll-mt-4">
+          <p className="font-display text-xs tracking-widest text-primary uppercase">Font sets</p>
+          <h2 className="mt-1 font-display text-3xl font-semibold tracking-wide uppercase">Four type stacks</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted">
+            Rogue neon, zombie ooze, Rust industrial, and a generic sci-fi stack. CSS in{" "}
+            <code className="text-fg">/pack/fonts/fonts.css</code>.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {FONT_SETS.map((f) => (
+              <article
+                key={f.id}
+                className={`ft-set ft-set--${f.id} rounded-sm border border-border bg-surface/70 p-5`}
+              >
+                <p className="ft-kicker">{f.kicker}</p>
+                <h3 className="ft-title mt-2 text-3xl">{f.name}</h3>
+                <p className="ft-body mt-3 text-lg">{f.sample}</p>
+                <p className="ft-mono mt-3 text-xs" style={{ color: f.accent }}>
+                  {f.display} · {f.body} · {f.mono}
+                </p>
+                <p className="ft-label mt-4 text-xs">Aa Bb Cc 0123 — CRAFT · SELL · RAID</p>
+              </article>
+            ))}
           </div>
         </section>
 

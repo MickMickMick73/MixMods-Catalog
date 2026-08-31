@@ -186,3 +186,46 @@ export const ZOMBIE_PANELS = [
 ] as const;
 
 
+
+export const FONT_SETS = [
+  {
+    id: "rogue",
+    name: "Rogue Depot",
+    display: "Chakra Petch",
+    body: "Rajdhani",
+    mono: "JetBrains Mono",
+    accent: "#DC143C",
+    sample: "The marketplace for Rust servers",
+    kicker: "AI · Neon · RogueBot",
+  },
+  {
+    id: "zombie",
+    name: "Zombie",
+    display: "Creepster",
+    body: "Oswald",
+    mono: "Special Elite",
+    accent: "#7CFF4D",
+    sample: "Infection spreading — lock the gates",
+    kicker: "Ooze · Horde · Outbreak",
+  },
+  {
+    id: "rust",
+    name: "Rust",
+    display: "Teko",
+    body: "Barlow Condensed",
+    mono: "Share Tech Mono",
+    accent: "#ce422b",
+    sample: "Outpost craft · heli inbound",
+    kicker: "Oxide · Steel · Hunger",
+  },
+  {
+    id: "cool",
+    name: "Cool",
+    display: "Orbitron",
+    body: "Exo 2",
+    mono: "Share Tech Mono",
+    accent: "#5eead4",
+    sample: "Generic HUD · systems online",
+    kicker: "Sci-fi · Ice · Generic",
+  },
+] as const;

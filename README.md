@@ -29,6 +29,7 @@ npm run dev
 | Menu kit | `menu-kit/` | MixMods + Rogue Depot menu plates, 9-slice frames, Rust scene panels |
 | Rogue Depot web | `rogue-web/` | Neon crimson CTAs, digital frames, RogueBot scene panels |
 | Rogue Depot media | `rogue-depot/` | Profile banners, wordmarks, survivor art |
+| Font sets | `fonts/` | Rogue / Zombie / Rust / Cool type stacks |
 
 Download zips sit next to the unpacked folders.
 
